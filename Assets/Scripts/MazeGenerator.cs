@@ -14,6 +14,18 @@ public class MazeGenerator : MonoBehaviour
 
     public float cellSize = 2f;
 
+    public static int[,] dedaleStatic;
+    public static float cellSizeStatic;
+
+    [Header("Matériaux")]
+    public Material matMurOuv;
+    public Material matMurNoOuv;
+    public Material matMurExterieur;
+    public Material matSol;
+    public Material matTransporteur;
+    public Material matRecepteur;
+    public Material matSarcophage;
+
     private int[,] dedale = new int[,]
     {
         {7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7},
@@ -59,11 +71,15 @@ public class MazeGenerator : MonoBehaviour
         int rows = dedale.GetLength(0);
         int cols = dedale.GetLength(1);
 
+        dedaleStatic = dedale;
+        cellSizeStatic = cellSize;
+
         GameObject sol = GameObject.CreatePrimitive(PrimitiveType.Plane);
         sol.name = "Sol";
         sol.transform.position = new Vector3(cols * cellSize / 2f, -1f, -rows * cellSize / 2f);
         sol.transform.localScale = new Vector3(cols * cellSize / 10f, 1f, rows * cellSize / 10f);
-        sol.GetComponent<Renderer>().material.color = new Color(0.76f, 0.6f, 0.42f);
+        if (matSol) sol.GetComponent<Renderer>().material = matSol;
+        else sol.GetComponent<Renderer>().material.color = new Color(0.76f, 0.6f, 0.42f);
 
         for (int row = 0; row < rows; row++)
         {
@@ -100,18 +116,28 @@ public class MazeGenerator : MonoBehaviour
                 }
 
                 Renderer rend = cube.GetComponent<Renderer>();
-                Color couleur = type switch
+                Material mat = type switch
                 {
-                    MUR_OUV       => new Color(0.9f, 0.8f, 0.6f),
-                    MUR_NOOUV     => new Color(0.4f, 0.4f, 0.4f),
-                    MUR_EXTERIEUR => new Color(0.2f, 0.6f, 0.2f),
-                    TRESOR        => new Color(1.0f, 0.85f, 0.0f),
-                    TRANSPORTEUR  => new Color(0.8f, 0.2f, 0.8f),
-                    RECEPTEUR     => new Color(1.0f, 0.4f, 0.0f),
-                    SARCOPHAGE    => new Color(0.6f, 0.5f, 0.3f),
-                    _             => Color.white
+                    MUR_OUV       => matMurOuv,
+                    MUR_NOOUV     => matMurNoOuv,
+                    MUR_EXTERIEUR => matMurExterieur,
+                    TRANSPORTEUR  => matTransporteur,
+                    RECEPTEUR     => matRecepteur,
+                    SARCOPHAGE    => matSarcophage,
+                    _             => null
                 };
-                rend.material.color = couleur;
+
+                if (mat != null)
+                    rend.material = mat;
+                else
+                {
+                    Color couleur = type switch
+                    {
+                        TRESOR => new Color(1.0f, 0.85f, 0.0f),
+                        _      => Color.white
+                    };
+                    rend.material.color = couleur;
+                }
             }
         }
     }
@@ -121,7 +147,6 @@ public class MazeGenerator : MonoBehaviour
         GameObject parent = new GameObject($"Fleche_{row}_{col}");
         parent.transform.SetParent(this.transform);
 
-        // Corps
         GameObject corps = GameObject.CreatePrimitive(PrimitiveType.Cube);
         corps.transform.SetParent(parent.transform);
         corps.transform.position = new Vector3(x, -0.9f, z - cellSize * 0.1f);
@@ -129,7 +154,6 @@ public class MazeGenerator : MonoBehaviour
         corps.GetComponent<Renderer>().material.color = new Color(0.2f, 0.6f, 1.0f);
         Destroy(corps.GetComponent<Collider>());
 
-        // Pointe
         GameObject pointe = GameObject.CreatePrimitive(PrimitiveType.Cube);
         pointe.transform.SetParent(parent.transform);
         pointe.transform.position = new Vector3(x, -0.9f, z + cellSize * 0.25f);
@@ -138,7 +162,6 @@ public class MazeGenerator : MonoBehaviour
         pointe.GetComponent<Renderer>().material.color = new Color(0.2f, 0.6f, 1.0f);
         Destroy(pointe.GetComponent<Collider>());
 
-        // Collider invisible
         GameObject colliderObj = new GameObject("ColliderFleche");
         colliderObj.transform.SetParent(parent.transform);
         colliderObj.transform.position = new Vector3(x, -0.9f, z);

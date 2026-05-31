@@ -14,7 +14,6 @@ public class PlayerController : MonoBehaviour
     private float HAUTEUR_AERIENNE = 40f;
 
     private bool modeTriche = false;
-
     private GameObject fleche;
 
     void Start()
@@ -22,7 +21,6 @@ public class PlayerController : MonoBehaviour
         cc = GetComponent<CharacterController>();
         transform.position = new Vector3(30f, 0f, -32f);
         transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-
         CreerFleche();
     }
 
@@ -38,6 +36,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // Vue aérienne — touche V, bloquée si score < 10
         if (Input.GetKeyDown(KeyCode.V))
         {
             if (!vueAerienne)
@@ -51,7 +50,8 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.T))
+        // Mode triche — CTRL+T
+        if (Input.GetKeyDown(KeyCode.T) && Input.GetKey(KeyCode.LeftControl))
         {
             modeTriche = !modeTriche;
             Debug.Log("Mode triche : " + modeTriche);
@@ -83,6 +83,7 @@ public class PlayerController : MonoBehaviour
     void ActiverVueAerienne()
     {
         vueAerienne = true;
+        GameManager.Instance.vueAerienneActive = true;
         posSauvegardee = transform.position;
         angleSauvegarde = angleY;
 
@@ -98,6 +99,7 @@ public class PlayerController : MonoBehaviour
     void DesactiverVueAerienne()
     {
         vueAerienne = false;
+        GameManager.Instance.vueAerienneActive = false;
         fleche.SetActive(false);
         transform.position = posSauvegardee;
         transform.rotation = Quaternion.Euler(0f, angleSauvegarde, 0f);

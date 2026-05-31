@@ -1,17 +1,18 @@
 using UnityEngine;
 using System.Collections;
 
-public class OuvreurManager : MonoBehaviour
+public class OuvreurTrigger : MonoBehaviour
 {
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.O))
             TenterOuverture();
     }
 
     void TenterOuverture()
     {
         if (GameManager.Instance.nbrOuvreurs <= 0) return;
+        if (GameManager.Instance.score < 50) return;
 
         Ray ray = new Ray(transform.position, transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, 3f))
