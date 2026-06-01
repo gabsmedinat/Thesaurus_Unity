@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 1a4f8f95f39d4574b9fcc3e4ec06521c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - txtNiveau: {instanceID: 0}
+  - txtScore: {instanceID: 0}
+  - txtTemps: {instanceID: 0}
+  - txtOuvreurs: {instanceID: 0}
+  - ecranGameOver: {instanceID: 0}
+  - ecranVictoire: {instanceID: 0}
+  - txtScoreGameOver: {instanceID: 0}
+  - txtScoreVictoire: {instanceID: 0}
+  - sonGameOver: {fileID: 8300000, guid: 6e728d06bdcdd5a4db5c694b84f9985a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

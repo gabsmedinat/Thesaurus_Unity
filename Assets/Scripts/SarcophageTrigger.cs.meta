@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: d7bb394af0e81e04fbfac159685dc3d1
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - sonSarcophage: {fileID: 8300000, guid: 977794819aeb1e745aa077b3c828b65f, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
